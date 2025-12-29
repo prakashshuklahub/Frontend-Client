@@ -1,0 +1,40 @@
+name: CI - Next.js App
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Get the code from GitHub
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Run lint checks
+      - name: Run lint
+        run: npm run lint
+
+      # 5. Run unit tests
+      - name: Run tests
+        run: npm test
+
+      # 6. Build the Next.js app
+      - name: Build app
+        run: npm run build
